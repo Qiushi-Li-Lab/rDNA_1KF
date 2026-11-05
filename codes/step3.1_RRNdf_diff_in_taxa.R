@@ -303,22 +303,32 @@ ggsave(fig_fullpath_1b_jpg, fig1b_total_dis_fin, width = 10.4, height = 6.73)
 FRRN_rlt_taxa_spl2
 
 rrnDB_5.9 <- read_tsv("./2.database/rrnDB-5.9.tsv")
+
+rrnDB_arc_taxid <- read_table("./2.database/archaea_taxids.txt", col_names = F)
+
+
+# rrnDB_5.9_NCBI_taxid <- rrnDB_5.9 %>% select(2)
+# rrnDB_5.9_NCBI_taxid
+# write_tsv(rrnDB_5.9_NCBI_taxid, "./2.database/rrnDB_5.9_taxids.tsv", col_names = F)
+
 rrnDB_1 <- 
-  rrnDB_5.9 %>% select(5, 6, 12, 13)
+  rrnDB_5.9 %>% 
+  filter(! `NCBI tax id` %in% rrnDB_arc_taxid$X1) %>% 
+  select(5, 6, 12, 13)
 
 colnames(rrnDB_1) <- c("Data_source_organism_name", "NCBI_scientific_name", "gene_16S_count", "gene_23S_count")
 
+# dim(rrnDB_1)
+
+
 RRN_B <- 
-  rrnDB_1 %>% select(Data_source_organism_name, gene_16S_count) %>% drop_na() %>% 
+  rrnDB_1 %>% select(Data_source_organism_name, gene_16S_count, gene_23S_count) %>% 
   mutate(
     taxa = "Bacteria"
-  )
-colnames(RRN_B) <- c("ID", "rDNA_GCN", "taxa")
-
-RRN_F <- 
- FRRN_rlt_taxa_spl2 %>% select(project, Both_ITS_LSU) %>% mutate(
-  taxa = "Fungi"
-)
+  ) %>% 
+  mutate(
+    rDNA_GCN = if_else(is.na(gene_16S_count), gene_23S_count, gene_16S_count)
+  ) %>% select(Data_source_organism_name, rDNA_GCN, taxa)
 
 colnames(RRN_F) <- c("ID", "rDNA_GCN", "taxa")
 RRN_FB_dist <- rbind(RRN_B, RRN_F)
@@ -512,7 +522,10 @@ subplot_data_corr <- function(DF, X_val, Y_val, GROUP_list = c("all"), METHOD, a
       .after = pval
     ) %>% 
     mutate(
-      pval_sig_tmp = str_c("italic(p) == ", pval %>% formatC(format = "e", digits = 3))
+      pval_sig_tmp = if_else(pval < 0.0001, 
+                             str_c("italic(p) == ", pval %>% formatC(format = "e", digits = 3)),
+                             str_c("italic(p) == ", pval %>% round(3))
+      )
     ) %>% 
     mutate(
       rlt_sig = str_c(rsig, " ~~ ", pval_sig_tmp)
@@ -530,7 +543,10 @@ subplot_data_corr <- function(DF, X_val, Y_val, GROUP_list = c("all"), METHOD, a
       .after = pval_adj
     ) %>% 
     mutate(
-      pval_adj_sig_tmp = str_c("italic(p) == ", pval_adj %>% formatC(format = "e", digits = 3))
+      pval_adj_sig_tmp = if_else(pval_adj < 0.0001,
+                                 str_c("italic(p) == ", pval_adj %>% formatC(format = "e", digits = 3)),
+                                 str_c("italic(p) == ", pval_adj %>% round(3))
+      )
     ) %>% 
     mutate(
       rlt_adj_sig = str_c(rsig, " ~~ ", pval_adj_sig_tmp)
@@ -620,7 +636,7 @@ fig1d_facet_FRRN_GS <-
   guides(colour = guide_legend(title = "Phylum", ncol = 1, override.aes = list(alpha = 1, size = 2)),
          linetype = guide_legend(title = "Phylum"),
          shape = guide_legend(title = "Phylum")) +
-  labs(x = "rDNA copy number (log10-transformed)", y = "Assembly genome size\n(Mbp, log10-transformed)") +
+  labs(x = "rDNA copy number", y = "Assembly genome size (Mbp)") +
   theme_bw() +
   theme(
     legend.position = "none",
@@ -676,116 +692,6 @@ fig_fullpath_1d_jpg <- str_c(fig_path, fig1d_facet_jpg)
 
 ggsave(fig_fullpath_1d_pdf, fig1d_facet_FRRN_GS, width = 21.1, height = 3.89)
 ggsave(fig_fullpath_1d_jpg, fig1d_facet_FRRN_GS, width = 21.1, height = 3.89)
-
-
-
-# done.
-# FRRN_rlt_taxa_spl_GSGN1 %>% filter(phylum == "Mucoromycota") %>% filter(Assembly_Length > 125000000) %>% view()
-
-
-# ---------------------------------
-# rCNV_rlt_taxa_spl_GSGN1
-# 
-# fig1d_rCNV_GS <- 
-#   ggplot(rCNV_rlt_taxa_spl_GSGN1, aes(Both_ITS_LSU %>% log10(), Assembly_Length %>% log10(), colour = phy)) +
-#   geom_point(shape = 1, size = 2, alpha = 0.7) +
-#   geom_smooth(aes(colour = phy), method = "lm", se = T, linewidth = 1.5, show.legend = F, alpha = 0.1) +
-#   scale_colour_manual(values = c("Glomeromycota" = "#ff00ff",
-#                                  "Ascomycota" = "deepskyblue",
-#                                  "Kickxellomycota" = "gold",
-#                                  "Basidiomycota" = "pink", 
-#                                  "Mucoromycota" = "tomato",
-#                                  "Chytridiomycota" = "yellowgreen",
-#                                  "Neocallimastigomycota" = "purple",
-#                                  "Mortierellomycota" = "black"),
-#                       labels = c("Glomeromycota (n = 45, r = 0.446, p = 2.111e-03**)",
-#                                  "Ascomycota (n = 473, r = 0.204, p = 8.321e-06***)",
-#                                  "Kickxellomycota (n = 7, r = 0.725, p = 0.0651 NS)",
-#                                  "Basidiomycota (n = 449, r = 0.222, p = 2.033e-06***)",
-#                                  "Mucoromycota (n = 70, r = -0.276, p = 0.0207*)",
-#                                  "Chytridiomycota (n = 20, r = 0.478, p = 0.0331*)",
-#                                  "Neocallimastigomycota (n = 8, r = 0.229, p = 0.586 NS)",
-#                                  "Mortierellomycota (n = 53, r = 0.038, p = 0.787 NS)")
-#   ) +
-#   annotate(geom = "text", x = 1.5, y = 9,
-#            label = expression(F == "4.339," ~~ italic(p) == "0.0843;" ~~ Conditional ~~ R^2 == "0.763"),
-#            size = 4.5,
-#            colour = "blue",
-#            parse = T) +
-#   scale_x_continuous(labels = floor(10 ^ seq(0, 3, 1))) +
-#   scale_y_continuous(labels = floor(10 ^ seq(7, 9, 0.5) / 1000000)) +
-#   guides(colour = guide_legend(title = "Phylum",
-#                                ncol = 1, 
-#                                keyspacing = 1, 
-#                                override.aes = list(alpha = 1, size = 6, shape = 16))
-#   ) +
-#   labs(x = "rDNA copy number (log10-transformed)", y = "Assembly genome size (Mbp, log10-transformed)") +
-#   theme_bw() +
-#   theme(
-#     legend.position = "right",
-#     legend.text = element_text(size = 14, face = "italic"),
-#     legend.key.spacing.y = unit(0.5, units = "cm"),
-#     legend.title = element_text(size = 16, face = "bold"),
-#     axis.title = element_text(face = "bold", size = 14, colour = "black"),
-#     axis.text = element_text(size = 12, colour = "black")
-#   )
-# fig1d_rCNV_GS
-# 
-# rCNV_GS_lm_fit
-# rCNV_rlt_taxa_spl_GSGN1 %>% group_by(phy) %>% count(phy)
-# 
-# fig1d_rCNV_GS <- 
-#   ggplot(rCNV_rlt_taxa_spl_GSGN1, aes(Both_ITS_LSU %>% log10(), Assembly_Length %>% log10(), colour = phy)) +
-#   geom_point(shape = 1, size = 2, alpha = 0.7) +
-#   geom_smooth(aes(colour = phy), method = "lm", se = T, linewidth = 1.5, show.legend = F, alpha = 0.1) +
-#   scale_colour_manual(values = c("Glomeromycota" = "#ff00ff",
-#                                  "Ascomycota" = "deepskyblue",
-#                                  "Kickxellomycota" = "gold",
-#                                  "Basidiomycota" = "pink", 
-#                                  "Mucoromycota" = "tomato",
-#                                  "Chytridiomycota" = "yellowgreen",
-#                                  "Neocallimastigomycota" = "purple",
-#                                  "Mortierellomycota" = "black"),
-#                       labels = c("Glomeromycota (n = 45, r = 0.446, p = 2.111e-03**)",
-#                                  "Ascomycota (n = 473, r = 0.204, p = 8.321e-06***)",
-#                                  "Kickxellomycota (n = 7, r = 0.725, p = 0.0651 NS)",
-#                                  "Basidiomycota (n = 449, r = 0.222, p = 2.033e-06***)",
-#                                  "Mucoromycota (n = 70, r = -0.276, p = 0.0207*)",
-#                                  "Chytridiomycota (n = 20, r = 0.478, p = 0.0331*)",
-#                                  "Neocallimastigomycota (n = 8, r = 0.229, p = 0.586 NS)",
-#                                  "Mortierellomycota (n = 53, r = 0.038, p = 0.787 NS)")
-#   ) +
-#   annotate(geom = "text", x = 1.5, y = 9,
-#            label = expression(F == "4.339," ~~ italic(p) == "0.0843;" ~~ Conditional ~~ R^2 == "0.763"),
-#            size = 4.5,
-#            colour = "blue",
-#            parse = T) +
-#   scale_x_continuous(labels = floor(10 ^ seq(0, 3, 1))) +
-#   scale_y_continuous(labels = floor(10 ^ seq(7, 9, 0.5) / 1000000)) +
-#   guides(colour = guide_legend(title = "Phylum",
-#                                ncol = 1, 
-#                                keyspacing = 1, 
-#                                override.aes = list(alpha = 1, size = 6, shape = 16))
-#   ) +
-#   labs(x = "rDNA copy number (log10-transformed)", y = "Assembly genome size (Mbp, log10-transformed)") +
-#   theme_bw() +
-#   theme(
-#     legend.position = "right",
-#     legend.text = element_text(size = 14, face = "italic"),
-#     legend.key.spacing.y = unit(0.5, units = "cm"),
-#     legend.title = element_text(size = 16, face = "bold"),
-#     axis.title = element_text(face = "bold", size = 14, colour = "black"),
-#     axis.text = element_text(size = 12, colour = "black")
-#   )
-# fig1d_rCNV_GS
-# 
-# tm <- now() %>% str_split_i(pattern = " ", 1)
-# fig1d_pdf <- str_c("fig1d_", "rCNV_GS_", tm, ".pdf", sep = "")
-# fig1d_jpg <- str_c("fig1d_", "rCNV_GS_", tm, ".jpg", sep = "")
-# 
-# ggsave(fig1d_pdf, fig1d_rCNV_GS, width = 11, height = 5.23)
-# ggsave(fig1d_jpg, fig1d_rCNV_GS, width = 11, height = 5.23)
-
 
 
 # done.

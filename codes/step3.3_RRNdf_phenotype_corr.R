@@ -240,13 +240,19 @@ subplot_data_corr <- function(DF, X_val, Y_val, GROUP_list = c("all"), METHOD, a
       .after = pval
     ) %>% 
     mutate(
-      pval_sig_tmp = str_c("italic(p) == ", pval %>% formatC(format = "e", digits = 3))
+      pval_sig_tmp = if_else(pval < 0.0001, 
+                             str_c("italic(p) == ", pval %>% formatC(format = "e", digits = 3)),
+                             str_c("italic(p) == ", pval %>% round(3))
+      )
     ) %>% 
     mutate(
       rlt_sig = str_c(rsig, " ~~ ", pval_sig_tmp)
     ) %>% 
     mutate(
-      pval_adj = p.adjust(pval, method = adj_METHOD)
+      pval_adj_sig_tmp = if_else(pval_adj < 0.0001,
+                                 str_c("italic(p) == ", pval_adj %>% formatC(format = "e", digits = 3)),
+                                 str_c("italic(p) == ", pval_adj %>% round(3))
+      )
     ) %>% 
     mutate(
       pval_adj_sig = case_when(
@@ -401,7 +407,7 @@ FRRN_phenotype_GS_fig2d <-
   scale_colour_d3(palette = "category20") +
   labs(x = "rDNA copy number", y = "Mycelial density") +
   theme_bw() +
-  theme(axis.title = element_text(face = "bold", colour = "black", size = 14),
+  theme(axis.title = element_text(face = "bold", colour = "black", size = 17),
         axis.text = element_text(colour = "black", size = 15),
         legend.title = element_text(face = "bold", size = 15),
         legend.text = element_text(face = "italic", size = 15),
@@ -437,8 +443,8 @@ FRRN_phenotype_GS_fig2e <-
   scale_size(range = c(0.5, 5)) +
   labs(x = "rDNA copy number", y = "Melanin content") +
   theme_bw() +
-  theme(axis.title = element_text(face = "bold", colour = "black", size = 14),
-        axis.text = element_text(colour = "black", size = 12),
+  theme(axis.title = element_text(face = "bold", colour = "black", size = 17),
+        axis.text = element_text(colour = "black", size = 15),
         legend.title = element_text(face = "bold"),
         legend.text = element_text(face = "italic"),
         strip.background = element_rect(fill = "white"),
@@ -503,10 +509,10 @@ FRRN_phenotype_figS5 <-
          ) +
   scale_colour_d3(palette = "category20") +
   scale_size(range = c(0.5, 5)) +
-  labs(x = "rDNA copy number", y = "Mycelial extension") +
+  labs(x = "rDNA copy number", y = "Mycelial extension rate") +
   theme_bw() +
-  theme(axis.title = element_text(face = "bold", colour = "black", size = 14),
-        axis.text = element_text(colour = "black", size = 12),
+  theme(axis.title = element_text(face = "bold", colour = "black", size = 17),
+        axis.text = element_text(colour = "black", size = 15),
         legend.title = element_text(face = "bold"),
         legend.text = element_text(face = "italic"),
         legend.box = "horizontal",

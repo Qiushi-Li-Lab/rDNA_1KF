@@ -124,7 +124,7 @@ fig_tmp_R_rDNAm_Lat <-
            colour = "blue",
            size = 4.5,
            vjust = 4) +
-  labs(x = "Latitude (°)", y = "Community-weighted rDNA copy number\n(log-transformed)") +
+  labs(x = "Latitude (°)", y = "Community-weighted rDNA copy number") +
   theme_bw() +
   theme(
     axis.text = element_text(colour = "black", size = 12),
@@ -231,7 +231,7 @@ XC_ROOT_gam_MAT_sum$s.table[1, 4]
 
 
 # figS6a, ROOT rDNAm ~ MAT --------------------------
-fig_S6a_new_XC_ROOT_rDNAm_MAT <- 
+fig_S8a_new_XC_ROOT_rDNAm_MAT <- 
   ggplot(XC_ROOT_MAT_model_data, aes(MAT, rDNAm_log)) +
   geom_jitter(size = 2.8, alpha = 0.4, width = 0.4) +
   # geom_bin2d() +
@@ -257,7 +257,7 @@ fig_S6a_new_XC_ROOT_rDNAm_MAT <-
            colour = "blue",
            size = 4.5,
            vjust = 4) +
-  labs(x = "Mean annual temperature", y = "Community-weighted rDNA copy number\n(log-transformed)") +
+  labs(x = "Mean annual temperature", y = "Community-weighted rDNA copy number") +
   theme_bw() +
   theme(axis.title = element_text(face = "bold", colour = "black", size = 14),
         axis.text = element_text(colour = "black", size = 12),
@@ -268,20 +268,20 @@ fig_S6a_new_XC_ROOT_rDNAm_MAT <-
         plot.title = element_text(hjust = 0.5, face = "bold", size = 14),
         legend.position = "right",
         aspect.ratio = 1)
-fig_S6a_new_XC_ROOT_rDNAm_MAT
+fig_S8a_new_XC_ROOT_rDNAm_MAT
 
 tm <- now() %>% str_split_i(pattern = " ", 1)
-figS6a_new_pdf <- str_c("figS6a_new_", "XC_ROOT_MAT_", tm, ".pdf", sep = "")
-figS6a_new_jpg <- str_c("figS6a_new_", "XC_ROOT_MAT_", tm, ".jpg", sep = "")
+figS8a_new_pdf <- str_c("figS8a_new_", "XC_ROOT_MAT_", tm, ".pdf", sep = "")
+figS8a_new_jpg <- str_c("figS8a_new_", "XC_ROOT_MAT_", tm, ".jpg", sep = "")
 
 # figs were saved in 4.figs
 fig_path <- "./4.figs/"
 
-fig_fullpath_S6a_new_pdf <- str_c(fig_path, figS6a_new_pdf)
-fig_fullpath_S6a_new_jpg <- str_c(fig_path, figS6a_new_jpg)
+fig_fullpath_S8a_new_pdf <- str_c(fig_path, figS8a_new_pdf)
+fig_fullpath_S8a_new_jpg <- str_c(fig_path, figS8a_new_jpg)
 
-ggsave(fig_fullpath_S6a_new_pdf, fig_S6a_new_XC_ROOT_rDNAm_MAT, width = 5.05, height = 4.97)
-ggsave(fig_fullpath_S6a_new_jpg, fig_S6a_new_XC_ROOT_rDNAm_MAT, width = 5.05, height = 4.97)
+ggsave(fig_fullpath_S8a_new_pdf, fig_S8a_new_XC_ROOT_rDNAm_MAT, width = 5.05, height = 4.97)
+ggsave(fig_fullpath_S8a_new_jpg, fig_S8a_new_XC_ROOT_rDNAm_MAT, width = 5.05, height = 4.97)
 
 
 
@@ -362,7 +362,7 @@ XC_ROOT_gam_MAP_sum$s.table[1, 4]
 
 
 # figS6b, RS rDNAm ~ MAP --------------------------
-fig_S6b_new_XC_ROOT_rDNAm_MAP <- 
+fig_S8b_new_XC_ROOT_rDNAm_MAP <- 
   ggplot(XC_ROOT_MAP_model_data, aes(MAP, rDNAm_log)) +
   geom_jitter(size = 2.8, alpha = 0.4, width = 0.4) +
   # geom_bin2d() +
@@ -388,7 +388,7 @@ fig_S6b_new_XC_ROOT_rDNAm_MAP <-
            colour = "blue",
            size = 4.5,
            vjust = 4) +
-  labs(x = "Mean annual precipitation", y = "Community-weighted rDNA copy number\n(log-transformed)") +
+  labs(x = "Mean annual precipitation", y = "Community-weighted rDNA copy number") +
   theme_bw() +
   theme(axis.title = element_text(face = "bold", colour = "black", size = 14),
         axis.text = element_text(colour = "black", size = 12),
@@ -399,37 +399,37 @@ fig_S6b_new_XC_ROOT_rDNAm_MAP <-
         plot.title = element_text(hjust = 0.5, face = "bold", size = 14),
         legend.position = "right",
         aspect.ratio = 1)
-fig_S6b_new_XC_ROOT_rDNAm_MAP
+fig_S8b_new_XC_ROOT_rDNAm_MAP
 
 tm <- now() %>% str_split_i(pattern = " ", 1)
-figS6b_new_pdf <- str_c("figS6b_new_", "XC_ROOT_MAP_", tm, ".pdf", sep = "")
-figS6b_new_jpg <- str_c("figS6b_new_", "XC_ROOT_MAP_", tm, ".jpg", sep = "")
+figS8b_new_pdf <- str_c("figS8b_new_", "XC_ROOT_MAP_", tm, ".pdf", sep = "")
+figS8b_new_jpg <- str_c("figS8b_new_", "XC_ROOT_MAP_", tm, ".jpg", sep = "")
 
 # figs were saved in 4.figs
 fig_path <- "./4.figs/"
 
-fig_fullpath_S6b_new_pdf <- str_c(fig_path, figS6b_new_pdf)
-fig_fullpath_S6b_new_jpg <- str_c(fig_path, figS6b_new_jpg)
+fig_fullpath_S8b_new_pdf <- str_c(fig_path, figS8b_new_pdf)
+fig_fullpath_S8b_new_jpg <- str_c(fig_path, figS8b_new_jpg)
 
-ggsave(fig_fullpath_S6b_new_pdf, fig_S6b_new_XC_ROOT_rDNAm_MAP, width = 5.05, height = 4.97)
-ggsave(fig_fullpath_S6b_new_jpg, fig_S6b_new_XC_ROOT_rDNAm_MAP, width = 5.05, height = 4.97)
+ggsave(fig_fullpath_S8b_new_pdf, fig_S8b_new_XC_ROOT_rDNAm_MAP, width = 5.05, height = 4.97)
+ggsave(fig_fullpath_S8b_new_jpg, fig_S8b_new_XC_ROOT_rDNAm_MAP, width = 5.05, height = 4.97)
 
 
 # figS6, XC ROOT MAT and MAP 
-figS6_new_XC_ROOT_MATMAP <- fig_S6a_new_XC_ROOT_rDNAm_MAT + fig_S6b_new_XC_ROOT_rDNAm_MAP
+figS8_new_XC_ROOT_MATMAP <- fig_S8a_new_XC_ROOT_rDNAm_MAT + fig_S8b_new_XC_ROOT_rDNAm_MAP
 
 tm <- now() %>% str_split_i(pattern = " ", 1)
-figS6_new_pdf <- str_c("figS6_new_", "XC_ROOT_MATMAP_", tm, ".pdf", sep = "")
-figS6_new_jpg <- str_c("figS6_new_", "XC_ROOT_MATMAP_", tm, ".jpg", sep = "")
+figS8_new_pdf <- str_c("figS8_new_", "XC_ROOT_MATMAP_", tm, ".pdf", sep = "")
+figS8_new_jpg <- str_c("figS8_new_", "XC_ROOT_MATMAP_", tm, ".jpg", sep = "")
 
 # figs were saved in 4.figs
 fig_path <- "./4.figs/"
 
-fig_fullpath_S6_new_pdf <- str_c(fig_path, figS6_new_pdf)
-fig_fullpath_S6_new_jpg <- str_c(fig_path, figS6_new_jpg)
+fig_fullpath_S8_new_pdf <- str_c(fig_path, figS8_new_pdf)
+fig_fullpath_S8_new_jpg <- str_c(fig_path, figS8_new_jpg)
 
-ggsave(fig_fullpath_S6_new_pdf, figS6_new_XC_ROOT_MATMAP, width = 9.47, height = 4.7)
-ggsave(fig_fullpath_S6_new_jpg, figS6_new_XC_ROOT_MATMAP, width = 9.47, height = 4.7)
+ggsave(fig_fullpath_S8_new_pdf, figS8_new_XC_ROOT_MATMAP, width = 9.47, height = 4.7)
+ggsave(fig_fullpath_S8_new_jpg, figS8_new_XC_ROOT_MATMAP, width = 9.47, height = 4.7)
 
 
 
@@ -559,7 +559,7 @@ RS_Lat_plot <- rbind(
   R_Lat_plot, S_Lat_plot
 )
 
-
+RS_plot_data$rDNAm_log %>% range()
 
 # fig3a, Soil rDNAm ~ Lat --------------------------
 fig_3a_RS_rDNAm_Lat <- 
@@ -571,49 +571,53 @@ fig_3a_RS_rDNAm_Lat <-
   geom_line(data = RS_Lat_plot, aes(x = Latitude, y = fit, colour = group),
             inherit.aes = FALSE, linewidth = 1.1) +
   scale_y_continuous(
-    breaks = seq(3.5, 5, 0.5),
-    labels = floor(exp(seq(3.5, 5, 0.5)))) +
-  annotate(geom = "text", x = anno_Lat_Soil$anno_x, y = anno_Lat$anno_y, 
+    limits = c(3.29, 5.25),
+    breaks = seq(3.2, 5.2, 0.5),
+    labels = floor(exp(seq(3.2, 5.2, 0.5)))) +
+  annotate(geom = "text", x = anno_Lat_Soil$anno_x - 8, y = anno_Lat$anno_y, 
            label = expression("Conditional" ~~ italic(R^2) == "0.0918"),
            parse = T,
            colour = "red",
            size = 4.5,
-           vjust = 2) +
-  annotate(geom = "text", x = anno_Lat_Soil$anno_x, y = anno_Lat$anno_y, 
+           vjust = 2.4, hjust = 0) +
+  annotate(geom = "text", x = anno_Lat_Soil$anno_x - 8, y = anno_Lat$anno_y, 
            label = expression(italic(t) == "0.999," ~~ italic(p) == "0.319"),
            parse = T,
            colour = "red",
            size = 4.5,
-           vjust = 4) +
-  annotate(geom = "text", x = anno_Lat$anno_x, y = anno_Lat$anno_y, 
+           vjust = 4.2, hjust = 0) +
+  annotate(geom = "text", x = anno_Lat$anno_x - 8, y = anno_Lat$anno_y, 
            label = expression("Conditional" ~~ italic(R^2) == "0.189," ~~ "edf" == "1.955"),
            parse = T,
            colour = "blue",
            size = 4.5,
-           vjust = 5) +
-  annotate(geom = "text", x = anno_Lat$anno_x, y = anno_Lat$anno_y, 
+           vjust = 5, hjust = 0) +
+  annotate(geom = "text", x = anno_Lat$anno_x - 8, y = anno_Lat$anno_y, 
            label = expression(italic(F) == "6.729," ~~ italic(p) == "0.00114"),
            parse = T,
            colour = "blue",
            size = 4.5,
-           vjust = 8) +
-  guides(colour = guide_legend(title = NULL, nrow = 1, override.aes = list(size = 5)),
-         fill = guide_legend(title = NULL, nrow = 1)) +
-  scale_colour_manual(values = c("blue",
-                                 "red")) +
-  scale_fill_manual(values = c("blue",
-                                 "red")) +
-  labs(x = "Latitude", y = "Community-weighted rDNA copy number\n(log-transformed)") +
+           vjust = 8, hjust = 0) +
+  guides(colour = guide_legend(title = NULL, ncol = 1, override.aes = list(size = 5)),
+         fill = guide_legend(title = NULL, ncol = 1)) +
+  scale_colour_manual(values = c("red",
+                                 "blue"),
+                      limits = c("Soil", "Root")) +
+  scale_fill_manual(values = c("red",
+                               "blue"),
+                    limits = c("Soil", "Root")) +
+  labs(x = "Latitude", y = "Community-weighted rDNA copy number") +
   theme_bw() +
   theme(
     axis.text = element_text(colour = "black", size = 12),
     axis.title = element_text(colour = "black", face = "bold", size = 15),
     legend.title = element_text(face = "bold"),
     legend.key.size = unit(0.8, "cm"),
+    legend.key.spacing.y = unit(0.6, "cm"),
     legend.text = element_text(size = 12, face = "bold"),
     legend.background = element_blank(),
     legend.position = "inside",
-    legend.position.inside = c(0.75, 0.1),
+    legend.position.inside = c(0.16, 0.85),
     aspect.ratio = 1
   )
 fig_3a_RS_rDNAm_Lat
@@ -723,7 +727,7 @@ XC_EMF_gam_Lat_sum$s.table[1, 4]
 
 # XC_EMF_Lat_model_data
 
-fig_S7a_XC_ROOT_EMF_rDNAm_LAT_full <- 
+fig_S6_XC_ROOT_EMF_rDNAm_LAT_full <- 
   ggplot(XC_EMF_Lat_model_data, aes(Latitude, rDNAm_log, colour = Family)) +
   geom_jitter(size = 2.5, alpha = 0.5, width = 0.4) +
   geom_ribbon(data = EMF_Lat_plot, aes(x = Latitude, y = fit,
@@ -750,7 +754,7 @@ fig_S7a_XC_ROOT_EMF_rDNAm_LAT_full <-
   guides(colour = guide_legend(override.aes = list(size = 5, alpha = 1),
                                nrow = 1,
                                direction = "horizontal")) +
-  labs(y = "Community-weighted rDNA copy number\nof ectomycorrhizal fungi(log-transformed)") +
+  labs(y = "Community-weighted rDNA copy number\nof ectomycorrhizal fungi") +
   theme_bw() +
   theme(axis.title = element_text(face = "bold", colour = "black", size = 14),
         axis.text = element_text(colour = "black", size = 12),
@@ -762,20 +766,20 @@ fig_S7a_XC_ROOT_EMF_rDNAm_LAT_full <-
         aspect.ratio = 1,
         legend.position = "inside",
         legend.position.inside = c(0.5, 0.1))
-fig_S7a_XC_ROOT_EMF_rDNAm_LAT_full
+fig_S6_XC_ROOT_EMF_rDNAm_LAT_full
 
 tm <- now() %>% str_split_i(pattern = " ", 1)
-figS7a_new_pdf <- str_c("figS7a_new_", "XCroot_EMF_LAT_", tm, ".pdf", sep = "")
-figS7a_new_jpg <- str_c("figS7a_new_", "XCroot_EMF_LAT_", tm, ".jpg", sep = "")
+figS6_new_pdf <- str_c("figS6_new_", "XCroot_EMF_LAT_", tm, ".pdf", sep = "")
+figS6_new_jpg <- str_c("figS6_new_", "XCroot_EMF_LAT_", tm, ".jpg", sep = "")
 
 # figs were saved in 4.figs
 fig_path <- "./4.figs/"
 
-fig_fullpath_S7a_new_pdf <- str_c(fig_path, figS7a_new_pdf)
-fig_fullpath_S7a_new_jpg <- str_c(fig_path, figS7a_new_jpg)
+fig_fullpath_S6_new_pdf <- str_c(fig_path, figS6_new_pdf)
+fig_fullpath_S6_new_jpg <- str_c(fig_path, figS6_new_jpg)
 
-ggsave(fig_fullpath_S7a_new_pdf, fig_S7a_XC_ROOT_EMF_rDNAm_LAT_full, width = 5.11, height = 4.67)
-ggsave(fig_fullpath_S7a_new_jpg, fig_S7a_XC_ROOT_EMF_rDNAm_LAT_full, width = 5.11, height = 4.67)
+ggsave(fig_fullpath_S6_new_pdf, fig_S6_XC_ROOT_EMF_rDNAm_LAT_full, width = 5.11, height = 4.67)
+ggsave(fig_fullpath_S6_new_jpg, fig_S6_XC_ROOT_EMF_rDNAm_LAT_full, width = 5.11, height = 4.67)
 
 
 
@@ -1070,7 +1074,7 @@ Zsoil_Sap_gam_Lat_sum$p.table[2, 4]
 
 
 # plot
-figS7b_EPS_rDNAm_Lat_E <- 
+figS7a_EPS_rDNAm_Lat_E <- 
   ggplot(EPS_plot_data %>% filter(group == "Ectomycorrhizal fungi"), aes(Latitude, rDNAm_log)) +
   geom_jitter(colour = "#3B4992FF", size = 2.5, alpha = 0.4, width = 0.4) +
   geom_ribbon(data = EPS_Lat_plot %>% filter(group == "Ectomycorrhizal fungi"), aes(x = Latitude, y = fit,
@@ -1113,7 +1117,7 @@ figS7b_EPS_rDNAm_Lat_E <-
                                direction = "horizontal")) +
   scale_colour_aaas() +
   scale_fill_aaas() +
-  labs(x = "Latitude", y = "Community-weighted rDNA copy number of\nectomycorrhizal fungi(log-transformed)") +
+  labs(x = "Latitude", y = "Community-weighted rDNA copy number of\nectomycorrhizal fungi") +
   theme_bw() +
   theme(axis.title = element_text(face = "bold", colour = "black", size = 14),
         axis.text = element_text(colour = "black", size = 12),
@@ -1125,24 +1129,24 @@ figS7b_EPS_rDNAm_Lat_E <-
         aspect.ratio = 1,
         legend.position = "inside",
         legend.position.inside = c(0.5, 0.1))
-figS7b_EPS_rDNAm_Lat_E
+figS7a_EPS_rDNAm_Lat_E
 
 
 tm <- now() %>% str_split_i(pattern = " ", 1)
-figS7b_new_pdf <- str_c("figS7b_new_", "Zsoil_LAT_E_", tm, ".pdf", sep = "")
-figS7b_new_jpg <- str_c("figS7b_new_", "Zsoil_LAT_E_", tm, ".jpg", sep = "")
+figS7a_new_pdf <- str_c("figS7a_new_", "Zsoil_LAT_E_", tm, ".pdf", sep = "")
+figS7a_new_jpg <- str_c("figS7a_new_", "Zsoil_LAT_E_", tm, ".jpg", sep = "")
 
 # figs were saved in 4.figs
 fig_path <- "./4.figs/"
 
-fig_fullpath_S7b_new_pdf <- str_c(fig_path, figS7b_new_pdf)
-fig_fullpath_S7b_new_jpg <- str_c(fig_path, figS7b_new_jpg)
+fig_fullpath_S7a_new_pdf <- str_c(fig_path, figS7a_new_pdf)
+fig_fullpath_S7a_new_jpg <- str_c(fig_path, figS7a_new_jpg)
 
-ggsave(fig_fullpath_S7b_new_pdf, figS7b_EPS_rDNAm_Lat_E, width = 5.11, height = 4.67)
-ggsave(fig_fullpath_S7b_new_jpg, figS7b_EPS_rDNAm_Lat_E, width = 5.11, height = 4.67)
+ggsave(fig_fullpath_S7a_new_pdf, figS7a_EPS_rDNAm_Lat_E, width = 5.11, height = 4.67)
+ggsave(fig_fullpath_S7a_new_jpg, figS7a_EPS_rDNAm_Lat_E, width = 5.11, height = 4.67)
 
 
-figS7c_EPS_rDNAm_Lat_P <- 
+figS7b_EPS_rDNAm_Lat_P <- 
   ggplot(EPS_plot_data %>% filter(group == "Plant pathogen"), aes(Latitude, rDNAm_log)) +
   geom_jitter(colour = "#EE0000FF", size = 2.5, alpha = 0.4, width = 0.4) +
   geom_ribbon(data = EPS_Lat_plot %>% filter(group == "Plant pathogen"), aes(x = Latitude, y = fit,
@@ -1185,7 +1189,7 @@ figS7c_EPS_rDNAm_Lat_P <-
                              direction = "horizontal")) +
   scale_colour_aaas() +
   scale_fill_aaas() +
-  labs(x = "Latitude", y = "Community-weighted rDNA copy number of\nPlant pathogen(log-transformed)") +
+  labs(x = "Latitude", y = "Community-weighted rDNA copy number of\nplant-pathogenic fungi") +
   theme_bw() +
   theme(axis.title = element_text(face = "bold", colour = "black", size = 14),
         axis.text = element_text(colour = "black", size = 12),
@@ -1197,23 +1201,23 @@ figS7c_EPS_rDNAm_Lat_P <-
         aspect.ratio = 1,
         legend.position = "inside",
         legend.position.inside = c(0.5, 0.1))
-figS7c_EPS_rDNAm_Lat_P
+figS7b_EPS_rDNAm_Lat_P
 
 tm <- now() %>% str_split_i(pattern = " ", 1)
-figS7c_new_pdf <- str_c("figS7c_new_", "Zsoil_LAT_P_", tm, ".pdf", sep = "")
-figS7c_new_jpg <- str_c("figS7c_new_", "Zsoil_LAT_P_", tm, ".jpg", sep = "")
+figS7b_new_pdf <- str_c("figS7b_new_", "Zsoil_LAT_P_", tm, ".pdf", sep = "")
+figS7b_new_jpg <- str_c("figS7b_new_", "Zsoil_LAT_P_", tm, ".jpg", sep = "")
 
 # figs were saved in 4.figs
 fig_path <- "./4.figs/"
 
-fig_fullpath_S7c_new_pdf <- str_c(fig_path, figS7c_new_pdf)
-fig_fullpath_S7c_new_jpg <- str_c(fig_path, figS7c_new_jpg)
+fig_fullpath_S7b_new_pdf <- str_c(fig_path, figS7b_new_pdf)
+fig_fullpath_S7b_new_jpg <- str_c(fig_path, figS7b_new_jpg)
 
-ggsave(fig_fullpath_S7c_new_pdf, figS7c_EPS_rDNAm_Lat_P, width = 5.11, height = 4.67)
-ggsave(fig_fullpath_S7c_new_jpg, figS7c_EPS_rDNAm_Lat_P, width = 5.11, height = 4.67)
+ggsave(fig_fullpath_S7b_new_pdf, figS7b_EPS_rDNAm_Lat_P, width = 5.11, height = 4.67)
+ggsave(fig_fullpath_S7b_new_jpg, figS7b_EPS_rDNAm_Lat_P, width = 5.11, height = 4.67)
 
 
-figS7d_EPS_rDNAm_Lat_S <- 
+figS7c_EPS_rDNAm_Lat_S <- 
   ggplot(EPS_plot_data %>% filter(group == "Saprotroph fungi"), aes(Latitude, rDNAm_log)) +
   geom_jitter(colour = "#008B45FF", size = 2.5, alpha = 0.4, width = 0.4) +
   geom_ribbon(data = EPS_Lat_plot %>% filter(group == "Saprotroph fungi"), aes(x = Latitude, y = fit,
@@ -1256,7 +1260,7 @@ figS7d_EPS_rDNAm_Lat_S <-
                              direction = "horizontal")) +
   scale_colour_aaas() +
   scale_fill_aaas() +
-  labs(x = "Latitude", y = "Community-weighted rDNA copy number of\nSaprotroph fungi(log-transformed)") +
+  labs(x = "Latitude", y = "Community-weighted rDNA copy number of\nsaprotrophic fungi") +
   theme_bw() +
   theme(axis.title = element_text(face = "bold", colour = "black", size = 14),
         axis.text = element_text(colour = "black", size = 12),
@@ -1268,20 +1272,20 @@ figS7d_EPS_rDNAm_Lat_S <-
         aspect.ratio = 1,
         legend.position = "inside",
         legend.position.inside = c(0.5, 0.1))
-figS7d_EPS_rDNAm_Lat_S
+figS7c_EPS_rDNAm_Lat_S
 
 tm <- now() %>% str_split_i(pattern = " ", 1)
-figS7d_new_pdf <- str_c("figS7d_new_", "Zsoil_LAT_S_", tm, ".pdf", sep = "")
-figS7d_new_jpg <- str_c("figS7d_new_", "Zsoil_LAT_S_", tm, ".jpg", sep = "")
+figS7c_new_pdf <- str_c("figS7c_new_", "Zsoil_LAT_S_", tm, ".pdf", sep = "")
+figS7c_new_jpg <- str_c("figS7c_new_", "Zsoil_LAT_S_", tm, ".jpg", sep = "")
 
 # figs were saved in 4.figs
 fig_path <- "./4.figs/"
 
-fig_fullpath_S7d_new_pdf <- str_c(fig_path, figS7d_new_pdf)
-fig_fullpath_S7d_new_jpg <- str_c(fig_path, figS7d_new_jpg)
+fig_fullpath_S7c_new_pdf <- str_c(fig_path, figS7c_new_pdf)
+fig_fullpath_S7c_new_jpg <- str_c(fig_path, figS7c_new_jpg)
 
-ggsave(fig_fullpath_S7d_new_pdf, figS7d_EPS_rDNAm_Lat_S, width = 5.11, height = 4.67)
-ggsave(fig_fullpath_S7d_new_jpg, figS7d_EPS_rDNAm_Lat_S, width = 5.11, height = 4.67)
+ggsave(fig_fullpath_S7c_new_pdf, figS7c_EPS_rDNAm_Lat_S, width = 5.11, height = 4.67)
+ggsave(fig_fullpath_S7c_new_jpg, figS7c_EPS_rDNAm_Lat_S, width = 5.11, height = 4.67)
 
 # tm <- now() %>% str_split_i(pattern = " ", 1)
 # figS7b_new_pdf <- str_c("figS7b_new_", "Zsoil_EPS_LAT_", tm, ".pdf", sep = "")
@@ -1300,14 +1304,13 @@ ggsave(fig_fullpath_S7d_new_jpg, figS7d_EPS_rDNAm_Lat_S, width = 5.11, height = 
 
 
 # figS7
-figS7_new <- fig_S7a_XC_ROOT_EMF_rDNAm_LAT_full + figS7b_EPS_rDNAm_Lat_E +
-  figS7c_EPS_rDNAm_Lat_P + figS7d_EPS_rDNAm_Lat_S + plot_layout(ncol =  2)
+figS7_new <- figS7c_EPS_rDNAm_Lat_S + figS7b_EPS_rDNAm_Lat_P + figS7a_EPS_rDNAm_Lat_E + plot_layout(nrow =  1)
 
 figS7_new
 
 tm <- now() %>% str_split_i(pattern = " ", 1)
-figS7_new_pdf <- str_c("figS7_new_", "XC_ROOT_Zsoil_LAT_", tm, ".pdf", sep = "")
-figS7_new_jpg <- str_c("figS7_new_", "XC_ROOT_Zsoil_LAT_", tm, ".jpg", sep = "")
+figS7_new_pdf <- str_c("figS7_new_", "Zsoil_LAT_", tm, ".pdf", sep = "")
+figS7_new_jpg <- str_c("figS7_new_", "Zsoil_LAT_", tm, ".jpg", sep = "")
 
 # figs were saved in 4.figs
 fig_path <- "./4.figs/"
@@ -1315,9 +1318,151 @@ fig_path <- "./4.figs/"
 fig_fullpath_S7_new_pdf <- str_c(fig_path, figS7_new_pdf)
 fig_fullpath_S7_new_jpg <- str_c(fig_path, figS7_new_jpg)
 
-ggsave(fig_fullpath_S7_new_pdf, figS7_new, width = 11, height = 10.06)
-ggsave(fig_fullpath_S7_new_jpg, figS7_new, width = 11, height = 10.06)
+ggsave(fig_fullpath_S7_new_pdf, figS7_new, width = 16, height = 5.05)
+ggsave(fig_fullpath_S7_new_jpg, figS7_new, width = 16, height = 5.05)
 # Saving 10.4 x 5.06 in image
 
+
+
+###### re-map ######
+
+XC_ROOT_rDNAm1 %>% view()
+XC_ROOT_map <- XC_ROOT_rDNAm1 %>% select(Site, Latitude, Longitude) %>% distinct_all()
+# XC_ROOT_map %>% view()
+
+Z_SOIL_map <- Zsoil_cfb_rDNAm1 %>% select(Site, Latitude, Longitude) %>% distinct_all()
+
+
+# draw a map of China
+
+library(RColorBrewer)
+library(cowplot)
+library(colorRamps)
+library(ggrepel)
+library(sf)
+library(ggspatial)
+
+library(tidyverse)
+
+# "#172C51"
+# site.HMME<-st_as_sf(site,coords=c("longitude","latitude"),crs=4326)
+# site.HMME$name<-factor(site.HMME$name,levels = c("QH","LX","DL","BT"))
+
+# sy_site <- data.frame(
+#   longitude = 123.436888,
+#   latitude = 41.808696
+# )
+
+XC_sample_site <- st_as_sf(XC_ROOT_map, coords=c("Longitude","Latitude"), crs = 4326)
+XC_sample_site$Site <- XC_sample_site$Site %>% as.factor()
+
+Z_sample_site <- st_as_sf(Z_SOIL_map, coords=c("Longitude","Latitude"), crs = 4326)
+Z_sample_site$Site <- Z_sample_site$Site %>% as.factor()
+
+
+
+XC_ROOT_map_m <- XC_ROOT_map %>% group_by(Site) %>% 
+  summarise(
+    Latitude = mean(Latitude),
+    Longitude = mean(Longitude)
+  ) %>% mutate(
+    Type = "Root"
+  )
+
+Z_SOIL_map <- Z_SOIL_map %>% mutate(Type = "Soil")
+
+
+all_sample_map <- rbind(XC_ROOT_map_m, Z_SOIL_map)
+
+all_sample_site_m <- st_as_sf(all_sample_map, coords = c("Longitude", "Latitude"), crs = 4326)
+
+China_map_data <- st_read("./1.data/China.json")
+
+China_map_data$name %>% table()
+
+# China_map_data1 <- China_map_data %>% mutate(
+#   name_fill = fct_other(name, keep = c("新疆维吾尔自治区", "青海省", "甘肃省", "辽宁省",
+#                                        "江苏省", "重庆市", "台湾省"), other_level = "Others")
+# ) %>% mutate(
+#   name_fill = if_else(name_fill == "Others", "locate", "nolocate")
+# )
+# 
+# China_map_data1
+
+
+# help("fct_other")
+
+all_sample_site_mapCN <- 
+  ggplot() + 
+  geom_sf(data = China_map_data, colour="black", fill = "white", size = 0.3) + 
+  #geom_sf(data = nine_line,color="black",size=0.5) + 
+  scale_size(range = c(1, 5)) +
+  # scale_fill_manual(values = c("white", "white")) +
+  annotation_scale(location = "bl", line_width = 2, text_cex = 2) +
+  annotation_north_arrow(location = "tl", which_north = "true",
+                         height = unit(3, "cm"), 
+                         width = unit(3, "cm"),
+                         style = north_arrow_fancy_orienteering) +
+  geom_sf(data = all_sample_site_m, aes(colour = Type), shape = 16, alpha = 0.4, size = 3) +
+  # geom_sf(data=site.HMME,aes(color=name),size=10)+
+  geom_text_repel(data = all_sample_site_m, aes(label = Site, geometry = geometry, colour = Type), stat = "sf_coordinates",
+                  size = 3, show.legend = F) +
+  # annotate("text",x=-2556175.2,y=-2387082,label="GS??(2022)1061??",size=3)+
+  guides(colour = guide_legend(title = NULL, override.aes = list(size = 5, alpha = 1))) +
+  scale_colour_manual(
+    limits = c("Root", "Soil"),
+    values = c("blue", "red")) +
+  coord_sf(ylim = c(-2387082,1654989),xlim = c(-2556175.2,2816095),crs = "+proj=laea +lat_0=40 +lon_0=104")+
+  theme_bw() + xlab("Longitude") + ylab("Latitude")+
+  theme(plot.margin=unit(c(0,0,0,0), "mm"),
+        legend.position = "inside",
+        legend.position.inside = c(0.1, 0.2),
+        axis.text = element_text(size = 18, colour = "black",face = "bold"),
+        axis.title = element_text(size = 18, colour = "black",face = "bold"))
+
+all_sample_site_mapCN
+
+
+
+
+mapCN_nineline <- 
+  ggplot() + 
+  geom_sf(data = China_map_data, fill = "white", colour = "#172C51", size = 0.15) +
+  scale_size(range = c(1,5)) +
+  # scale_fill_manual(values = c("white", "grey95")) +
+  annotation_scale(location = "br",line_width = 1,text_cex = 1) +
+  coord_sf(ylim = c(-4228017,-1877844),xlim = c(117131.4,2115095),crs="+proj=laea + lat_0=40 +lon_0=104")+
+  theme_bw() + theme(aspect.ratio = 1.5, plot.margin = unit(c(0,0,0,0), "mm"),
+                     legend.position = "none")
+
+all_sample_mapCN_all <- ggdraw()+
+  draw_plot(all_sample_site_mapCN) +
+  draw_plot(mapCN_nineline, x = 0.835, y = 0.10, width = 0.145, height = 0.29)
+
+all_sample_mapCN_all_p <- 
+  all_sample_mapCN_all + theme(
+    plot.margin = margin(t = 10, r = 10, b = 10, l = 10, unit = "pt")
+  )
+
+all_sample_mapCN_all_p
+# ggsave("test.pdf")
+
+# save
+tm <- now() %>% str_split_i(pattern = " ", 1)
+figS5_new_pdf <- str_c("figS5_new_", "SampeSite_map_", tm, ".pdf", sep = "")
+figS5_new_jpg <- str_c("figS5_new_", "SampeSite_map_", tm, ".jpg", sep = "")
+
+# figs were saved in 4.figs
+fig_path <- "./4.figs/"
+
+fig_fullpath_S5_new_pdf <- str_c(fig_path, figS5_new_pdf)
+fig_fullpath_S5_new_jpg <- str_c(fig_path, figS5_new_jpg)
+
+ggsave(fig_fullpath_S5_new_pdf, all_sample_mapCN_all_p, width = 12.5, height = 9.22)
+ggsave(fig_fullpath_S5_new_jpg, all_sample_mapCN_all_p, width = 12.5, height = 9.22)
+
+
+ggsave("XC_ROOT_sample_mapCN_1.pdf", XC_ROOT_sample_mapCN_all_p, width = 12.5, height = 9.22)
+# width = 12.5, height = 9.22
 
 

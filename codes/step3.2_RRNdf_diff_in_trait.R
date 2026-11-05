@@ -272,10 +272,10 @@ fig2a_FRRN_FG_AscBas <-
             aes(x = Guild3, y = max_rDNA + 25, label = groups, vjust = -0.5),
             colour = "blue",
             size = 5) +
-  geom_text(data = FRRN_FG_subgrp2_plot_subdata1,
-            aes(x = Guild3, y = max_rDNA, label = lab, vjust = -0.5),
-            colour = "black",
-            size = 4) +
+  # geom_text(data = FRRN_FG_subgrp2_plot_subdata1,
+  #           aes(x = Guild3, y = max_rDNA, label = lab, vjust = -0.5),
+  #           colour = "black",
+  #           size = 4) +
   geom_text(data = kru_rlt_FG_subgrp2_subdata2,
             aes(x = Guild3, y = -25, label = lab), colour = "black", hjust = 0.5) +
   geom_segment(x = 3.5, xend = 3.5, y = -20, yend = 580, linetype = 2) +
@@ -552,11 +552,11 @@ figS3_FRRN_FG_sap_AscBas <-
                         range_scale = 1, aes(colour = Guild1),
                         size = 1,
                         alpha = 0.8) +
+  # geom_text(data = FRRN_FG_sap_AscBas_plot_subdata1,
+  #           aes(x = Guild3, y = max_rDNA + 5, label = lab, vjust = -0.5),
+  #           colour = "black") +
   geom_text(data = FRRN_FG_sap_AscBas_plot_subdata1,
-            aes(x = Guild3, y = max_rDNA + 5, label = lab, vjust = -0.5),
-            colour = "black") +
-  geom_text(data = FRRN_FG_sap_AscBas_plot_subdata1,
-            aes(x = Guild3, y = max_rDNA + 30, label = groups, vjust = -0.5),
+            aes(x = Guild3, y = max_rDNA + 3, label = groups, vjust = -0.5),
             colour = "blue",
             size = 5) +
   geom_text(data = FRRN_FG_sap_AscBas_plot_subdata2,
@@ -754,12 +754,12 @@ fig2c_FRRN_ECM_Ee <-
                         range_scale = 1, aes(colour = Ect_exp_type),
                         size = 1,
                         alpha = 0.8) +
+  # geom_text(data = FRRN_ECM_FG_FT_Ee_filterd_subdata1,
+  #           aes(x = Ect_exp_type, y = max_rDNA + 5, label = lab, vjust = -0.5),
+  #           colour = "black",
+  #           size = 4) +
   geom_text(data = FRRN_ECM_FG_FT_Ee_filterd_subdata1,
-            aes(x = Ect_exp_type, y = max_rDNA + 5, label = lab, vjust = -0.5),
-            colour = "black",
-            size = 4) +
-  geom_text(data = FRRN_ECM_FG_FT_Ee_filterd_subdata1,
-            aes(x = Ect_exp_type, y = max_rDNA + 20, label = groups, vjust = -0.5),
+            aes(x = Ect_exp_type, y = max_rDNA + 3, label = groups, vjust = -0.5),
             colour = "blue",
             size = 6) +
   geom_text(data = FRRN_ECM_FG_FT_Ee_filterd_subdata2,
@@ -828,7 +828,8 @@ FRRN_ECM_FG_FT_Ee_filterd_phy_MeSd <-
                                                                               sd_rDNA = sd(Both_ITS_LSU))
 FRRN_ECM_FG_FT_Ee_filterd_phy_subdata2 <-
   FRRN_ECM_FG_FT_Ee_filterd_phy_subdata2 %>% left_join(FRRN_ECM_FG_FT_Ee_filterd_phy_MeSd, by = "Ect_exp_type1") %>% 
-  mutate(lab = str_c("n = ", n, " ", "(", round(m_rDNA, 0), "±", round(sd_rDNA, 0), ")"))
+  mutate(lab = str_c("n = ", n, " ", "(", round(m_rDNA, 0), "±", round(sd_rDNA, 0), ")")) %>% 
+  mutate(lab.n = str_c("n = ", n))
 
 FRRN_ECM_FG_FT_Ee_filterd_phy$phy %>% table()
 FRRN_ECM_FG_FT_Ee_filterd_phy$Ect_exp_type1 %>% table()
@@ -848,7 +849,7 @@ figS4_FRRN_ECM_Ee_AscBas <-
             colour = "blue",
             size = 6) +
   geom_text(data = FRRN_ECM_FG_FT_Ee_filterd_phy_subdata2,
-            aes(x = Ect_exp_type1, y = 0, label = lab), vjust = 2, hjust = 0.5, colour = "black") +
+            aes(x = Ect_exp_type1, y = 0, label = lab.n), vjust = 2, hjust = 0.5, colour = "black") +
   scale_colour_d3(palette = "category20") +
   scale_fill_d3(palette = "category20") +
   scale_x_discrete(labels = c("Contact", "Short distance",
