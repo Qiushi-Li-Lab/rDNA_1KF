@@ -96,6 +96,11 @@ EPICON_metadata_amp_meg$TIME %>% table()
 EPICON_metadata_amp_meg$Treatment %>% table()
 
 
+
+# EPICON_fungal_otutab1_1
+EPICON_frDNA_anno
+
+
 # amp
 EPICON_amp1_meg <- EPICON_fungal_otutab1_1 %>% 
   dplyr::select(OTU_ID, all_of(EPICON_metadata_amp_meg$Sample_ID_1))
